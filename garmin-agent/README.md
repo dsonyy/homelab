@@ -11,6 +11,10 @@ HRV, training readiness, activities, and more) and writes two artifacts to a Dri
 
 On a normal run it also sends a Telegram message summarizing the most recent day.
 
+One codebase serves many people. Each is a *tenant* with its own config under
+`tenants/<tenant>/`. The tenant is selected by the `GARMIN_TENANT` environment variable
+(the systemd instance name). Tenants today: `me` and `oliwia`.
+
 ## How it picks the day
 
 With no arguments, the agent lists the existing `<prefix>-<date>.json` files in the Drive
@@ -30,13 +34,13 @@ Telegram notification is sent only for yesterday, not for backfilled days.
 
 ## Setup
 
-Install dependencies into `.venv`:
+Install dependencies into `.venv` (once, shared by all tenants):
 
 ```
 uv sync
 ```
 
-Create a `.env` file:
+Add a tenant by creating `tenants/<tenant>/.env` from `.env.example`:
 
 ```
 TELEGRAM_BOT_TOKEN="..."
@@ -47,23 +51,26 @@ GDRIVE_FOLDER_ID="..."
 
 GARMIN_EMAIL="you@example.com"
 GARMIN_PASSWORD="..."
-GARMIN_TOKEN_DIR="./secrets"
 GARMIN_PREFIX="garmin"
 ```
+
+Tokens are cached under `tenants/<tenant>/secrets/`, resolved automatically from the tenant
+name - no path needs to go in `.env`. Both `.env` and `secrets/` are gitignored.
 
 ## First run
 
 Two credentials are established on first use and then cached:
 
-- Garmin: logs in with email and password, saves tokens to `GARMIN_TOKEN_DIR`. Later runs
-  reuse the tokens. If Garmin requires MFA, run once interactively to complete it.
-- Google Drive: opens a browser for OAuth, saves the token to `secrets/gdrive_token.json`.
-  Because the scope is `drive.file`, the app only sees files it created itself.
+- Garmin: logs in with email and password, saves tokens to `tenants/<tenant>/secrets/`.
+  Later runs reuse the tokens. If Garmin requires MFA, run once interactively to complete it.
+- Google Drive: opens a browser for OAuth, saves the token to
+  `tenants/<tenant>/secrets/gdrive_token.json`. Because the scope is `drive.file`, the app
+  only sees files it created itself.
 
-Run once by hand to complete both:
+Run once by hand per tenant to complete both:
 
 ```
-uv run main.py
+GARMIN_TENANT=me uv run main.py
 ```
 
 ## Usage
@@ -71,13 +78,13 @@ uv run main.py
 Normal run - auto-resume from last processed day, and notify for yesterday:
 
 ```
-uv run main.py
+GARMIN_TENANT=me uv run main.py
 ```
 
 Backfill from an explicit start date through yesterday:
 
 ```
-uv run main.py --since 2026-01-01
+GARMIN_TENANT=me uv run main.py --since 2026-01-01
 ```
 
 ## Scheduling
@@ -87,20 +94,19 @@ asleep or off at the scheduled minute; `Persistent=true` makes systemd compare t
 run against the schedule on every boot and resume, and fire immediately if the slot was
 missed.
 
-`systemd/` holds template units, so one pair of files serves every checkout. The instance
-name is the directory name under `~/services`:
+`garmin-agent@.service` and `garmin-agent@.timer` are templates: the instance name is the
+tenant. `install.sh` symlinks them, runs `uv sync` once, and enables a timer per tenant:
 
 ```
-mkdir -p ~/.config/systemd/user
-cp systemd/garmin-agent@.{service,timer} ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now garmin-agent@garmin-agent.timer
+./install.sh
 ```
 
-For a second account, checked out at `~/services/garmin-agent-oliwia`:
+Each timer runs the shared codebase with `GARMIN_TENANT` set to its instance name, so
+`garmin-agent@me.timer` loads `tenants/me/` and `garmin-agent@oliwia.timer` loads
+`tenants/oliwia/`. To enable one by hand:
 
 ```
-systemctl --user enable --now garmin-agent@garmin-agent-oliwia.timer
+systemctl --user enable --now garmin-agent@me.timer
 ```
 
 User services stop at logout, so let them run unattended once:
@@ -117,6 +123,14 @@ Inspect:
 
 ```
 systemctl --user list-timers 'garmin-agent@*'
-journalctl --user -u garmin-agent@garmin-agent -n 50
-systemctl --user start garmin-agent@garmin-agent.service   # run now
+journalctl --user -u garmin-agent@me -n 50
+systemctl --user start garmin-agent@me.service   # run now
 ```
+
+## Adding a tenant
+
+1. Pick a name, e.g. `kate`.
+2. `mkdir -p tenants/kate/secrets`
+3. `cp .env.example tenants/kate/.env` and fill in Garmin, Drive and Telegram values.
+4. `GARMIN_TENANT=kate uv run main.py` once to complete the Garmin and Drive logins.
+5. Add `kate` to the loop in `install.sh`, then `systemctl --user enable --now garmin-agent@kate.timer`.

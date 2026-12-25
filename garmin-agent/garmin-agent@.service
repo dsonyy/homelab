@@ -5,5 +5,6 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/repos/homelab/garmin-agent/%i
-ExecStart=%h/repos/homelab/garmin-agent/%i/.venv/bin/python main.py
+WorkingDirectory=%h/repos/homelab/garmin-agent
+Environment=GARMIN_TENANT=%i
+ExecStart=%h/repos/homelab/garmin-agent/.venv/bin/python main.py

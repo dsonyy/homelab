@@ -1,0 +1,19 @@
+services:
+  beszel:
+    image: henrygd/beszel
+    container_name: beszel
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./data:/beszel_data
+  beszel-agent:
+    image: henrygd/beszel-agent
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PORT: 45876
+      KEY: "${BESZEL_KEY}"
+    volumes:
+      - ./agent_data:/var/lib/beszel-agent

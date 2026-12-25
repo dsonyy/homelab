@@ -14,7 +14,10 @@ CLIENT_SECRET_FILE = os.getenv(
     "GDRIVE_CLIENT_SECRET_FILE",
     str(Path(__file__).parent / "client_secret.json"),
 )
-TOKEN_FILE = str(Path(__file__).parent / "secrets" / "gdrive_token.json")
+TOKEN_FILE = os.getenv(
+    "GDRIVE_TOKEN_FILE",
+    str(Path(__file__).parent / "secrets" / "gdrive_token.json"),
+)
 SCOPES = ["https://www.googleapis.com/auth/drive"]
 
 _service = None

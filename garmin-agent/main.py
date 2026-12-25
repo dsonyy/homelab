@@ -7,8 +7,7 @@ import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
-from dotenv import load_dotenv
-load_dotenv()
+import config  # noqa: F401  loads the tenant's .env before the modules below read it
 
 from garmin import init_garmin, collect_daily_data
 from gdrive import upload_to_drive, download_from_drive, list_drive_files

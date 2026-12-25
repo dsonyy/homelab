@@ -4,8 +4,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-from dotenv import load_dotenv
-load_dotenv()
+import config  # noqa: F401  loads the tenant's .env before the modules below read it
 
 from garmin import init_garmin, collect_daily_data
 from sheets import append_to_excel
