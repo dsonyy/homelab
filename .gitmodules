@@ -4,3 +4,6 @@
 [submodule "kk"]
 	path = kk
 	url = https://github.com/dsonyy/kk.git
+[submodule "cos"]
+	path = cos
+	url = https://github.com/dsonyy/chief-of-staff

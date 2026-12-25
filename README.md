@@ -22,7 +22,7 @@ service. From then on `just` is the command center: `just status`, `just logs <s
 
 ## What's inside
 
-- **cos** - my chief-of-staff agent: Telegram in, Claude out, runs 24/7
+- **[cos](https://github.com/dsonyy/chief-of-staff)** - my chief-of-staff agent: Telegram in, Claude out, runs 24/7 (its own repo, here as a submodule)
 - **services** - music, github backups, camera alarm, health sync and more, each its own folder
 - **a browser** the agent can drive, reachable remotely
 - **self-deploy** - push to `main` and the box updates and restarts itself

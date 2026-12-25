@@ -1,9 +1,0 @@
-[Unit]
-Description=cos proactive brief (sends Telegram only if something matters)
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/brain
-ExecStart=%h/repos/homelab/cos/brief.sh
