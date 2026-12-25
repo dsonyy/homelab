@@ -1,0 +1,12 @@
+[Unit]
+Description=wayvnc remote desktop on 127.0.0.1:5900 (reach only over Tailscale/SSH tunnel)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/wayvnc --config=%h/repos/homelab/vnc/config
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

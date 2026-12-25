@@ -1,0 +1,4 @@
+- Each top-level dir is self-contained: unit(s) + install.sh. Add a service = add a dir.
+- Secrets never live here. They stay in dotfiles/.env (gitignored).
+- dotfiles and kk are submodules; bump them via the daily action, not by hand.
+- Unit files assume the clone is at ~/repos/homelab.

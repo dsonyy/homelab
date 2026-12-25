@@ -1,0 +1,6 @@
+[submodule "dotfiles"]
+	path = dotfiles
+	url = https://github.com/dsonyy/dotfiles.git
+[submodule "kk"]
+	path = kk
+	url = https://github.com/dsonyy/kk.git

@@ -1,0 +1,9 @@
+secrets
+garminconnect
+garminoutput
+.venv
+.env
+.claude
+__pycache__
+*.log
+output

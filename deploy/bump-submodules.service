@@ -1,0 +1,8 @@
+[Unit]
+Description=Bump homelab submodules to their latest and push
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/repos/homelab/deploy/bump-submodules.sh

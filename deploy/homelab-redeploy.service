@@ -1,0 +1,6 @@
+[Unit]
+Description=Pull homelab and restart cos when main moved
+
+[Service]
+Type=oneshot
+ExecStart=%h/repos/homelab/deploy/redeploy.sh

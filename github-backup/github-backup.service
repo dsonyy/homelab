@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup of all my GitHub repos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/repos/homelab/github-backup/backup.sh
