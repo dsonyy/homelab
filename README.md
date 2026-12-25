@@ -1,29 +1,30 @@
-# homelab
+<div align="center">
 
-One box that runs 24/7 for the agent. Clone it, run `./setup`, done.
+<img src="banner.png" alt="homelab" width="100%">
 
-Each top-level directory is one self-contained piece: its unit file(s) plus an
-`install.sh` that symlinks the unit into systemd and enables it. `setup` runs
-the dotfiles installer, then every `*/install.sh`.
+</div>
 
-- `cos/` - chief of staff: Telegram agent bridge, transcription, camera, plus a proactive brief (6/12/18)
-- `dotfiles/` - submodule, shell + agent config, app installs (`setup.sh`)
-- `kk/` - submodule, konduktor for coding agents
-- `navidrome/`, `newsletter-digest/`, `webcam-alarm/`, `garmin-agent/` - services
-- `chrome/` - persistent Chrome with remote debugging for the agent
-- `vnc/` - remote desktop over Tailscale
-- `github-backup/` - daily backup of all GitHub repos (00:00 UTC)
-- `deploy/` - self-deploy: pull and restart cos when main moves
+The one repo I clone onto a fresh machine to turn it into my always-on agent box.
+It pulls in my dotfiles and tools, then brings up every service as a self-contained
+folder - including the agent itself.
 
-Day-to-day ops live in the `justfile` (`just status`, `just logs cos`, ...).
-Submodules are bumped daily by a GitHub Action (`.github/workflows/bump-submodules.yml`).
-Secrets are never here; they live in `dotfiles/.env` (gitignored).
+## Run
 
-## First boot (one-time, manual)
+```sh
+git clone --recurse-submodules https://github.com/dsonyy/homelab ~/repos/homelab
+cd ~/repos/homelab
+./setup
+```
 
-1. `./setup`
-2. Enable autologin to the desktop, so services and Chrome come back after a reboot without a password.
-3. `sudo tailscale up`
-4. `gh auth login`
-5. Open the agent Chrome once over VNC and sign in to the accounts it needs.
-6. Trial the proactive brief when ready: `systemctl --user enable --now cos-brief.timer`
+`setup` initialises the submodules, runs the dotfiles setup, then installs each
+service. From then on `just` is the command center: `just status`, `just logs <service>`,
+`just restart <service>`, `just update`.
+
+## What's inside
+
+- **cos** - my chief-of-staff agent: Telegram in, Claude out, runs 24/7
+- **services** - music, github backups, camera alarm, health sync and more, each its own folder
+- **a browser** the agent can drive, reachable remotely
+- **self-deploy** - push to `main` and the box updates and restarts itself
+- **sudo broker** - privileged commands run only after I approve them on Telegram
+- secrets stay out of git; one shared `.env` feeds everything
