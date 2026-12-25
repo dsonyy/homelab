@@ -13,9 +13,10 @@ the dotfiles installer, then every `*/install.sh`.
 - `chrome/` - persistent Chrome with remote debugging for the agent
 - `vnc/` - remote desktop over Tailscale
 - `github-backup/` - daily backup of all GitHub repos (00:00 UTC)
-- `deploy/` - self-deploy on push, and a daily submodule bump
+- `deploy/` - self-deploy: pull and restart cos when main moves
 
 Day-to-day ops live in the `justfile` (`just status`, `just logs cos`, ...).
+Submodules are bumped daily by a GitHub Action (`.github/workflows/bump-submodules.yml`).
 Secrets are never here; they live in `dotfiles/.env` (gitignored).
 
 ## First boot (one-time, manual)
