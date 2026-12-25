@@ -430,6 +430,11 @@ def main() -> None:
                         send_photo()
                     elif query["data"].startswith("alarm:"):
                         set_alarm(query)
+                    elif query["data"].startswith("sudo:"):
+                        _, rid, decision = query["data"].split(":", 2)
+                        decdir = Path.home() / ".local/state/sudo-broker/decisions"
+                        decdir.mkdir(parents=True, exist_ok=True)
+                        (decdir / rid).write_text(decision)
                 elif chat == GROUP_ID:
                     group(msg)
                 else:

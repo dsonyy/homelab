@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ $# -ge 1 ] || { echo "usage: sudo-request <command>" >&2; exit 2; }
+state="${STATE_DIR:-$HOME/.local/state/sudo-broker}"
+mkdir -p "$state/requests" "$state/results"
+id="$(date +%s)-$$-$RANDOM"
+printf '%s' "$*" > "$state/requests/$id"
+for _ in $(seq 1 320); do
+  [ -f "$state/results/$id" ] && break
+  sleep 1
+done
+res="$state/results/$id"
+[ -f "$res" ] || { echo "sudo broker: timed out waiting for approval" >&2; exit 1; }
+rc="$(head -1 "$res")"
+tail -n +2 "$res"
+rm -f "$res"
+exit "${rc:-1}"

@@ -1,0 +1,13 @@
+[Unit]
+Description=sudo broker: run root commands only after Telegram approval
+After=network-online.target
+
+[Service]
+EnvironmentFile=@HOME@/repos/homelab/dotfiles/.env
+Environment=STATE_DIR=@HOME@/.local/state/sudo-broker
+ExecStart=/usr/bin/python3 @HOME@/repos/homelab/sudo/broker.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

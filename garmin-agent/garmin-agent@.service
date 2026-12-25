@@ -1,10 +1,11 @@
 [Unit]
-Description=Garmin agent (%i)
+Description=Garmin agent (tenant %i)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/repos/homelab/garmin-agent
+EnvironmentFile=%h/repos/homelab/dotfiles/.env
 Environment=GARMIN_TENANT=%i
 ExecStart=%h/repos/homelab/garmin-agent/.venv/bin/python main.py
