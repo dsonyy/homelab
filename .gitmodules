@@ -1,9 +1,12 @@
 [submodule "dotfiles"]
 	path = dotfiles
 	url = https://github.com/dsonyy/dotfiles.git
+	update = merge
 [submodule "kk"]
 	path = kk
 	url = https://github.com/dsonyy/kk.git
+	update = merge
 [submodule "cos"]
 	path = cos
 	url = https://github.com/dsonyy/chief-of-staff
+	update = merge

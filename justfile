@@ -12,10 +12,11 @@ logs service:
 restart service:
     systemctl --user restart {{service}}
 
-# pull latest and restart cos
+# pull latest and restart cos if it runs
 update:
-    git pull --recurse-submodules
-    systemctl --user restart cos
+    git pull
+    git submodule update --init
+    systemctl --user try-restart cos
 
 # (re)install and enable every service
 install:
