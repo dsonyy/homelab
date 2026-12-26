@@ -12,7 +12,7 @@ import config  # noqa: F401  loads the tenant's .env before the modules below re
 from garmin import init_garmin, collect_daily_data
 from gdrive import upload_to_drive, download_from_drive, list_drive_files
 from sheets import append_to_excel, format_summary
-from telegram import send_message
+from telegram import TELEGRAM_CHAT_ID, send_message
 
 GDRIVE_FOLDER_ID = os.getenv("GDRIVE_FOLDER_ID", "")
 GARMIN_PREFIX = os.getenv("GARMIN_PREFIX", "garmin")
@@ -92,7 +92,7 @@ def process_day(client, target_date: date, tmpdir: Path, notify: bool = True):
         else:
             log.error(f"[{d}] Skipping xlsx upload to prevent data loss")
 
-    if notify:
+    if notify and TELEGRAM_CHAT_ID:
         send_message(format_summary(data, target_date))
         log.info(f"[{d}] Telegram notification sent")
 
