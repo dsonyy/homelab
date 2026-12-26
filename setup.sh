@@ -3,5 +3,5 @@ set -e
 cd "$(dirname "$0")"
 git submodule update --init --recursive
 ./dotfiles/setup.sh
-[ -f kk/deploy/install.sh ] && (cd kk && bash deploy/install.sh)
+sudo systemctl enable --now ssh
 for s in */install.sh; do [ -f "$s" ] && bash "$s"; done

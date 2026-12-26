@@ -13,10 +13,10 @@ folder - including the agent itself.
 ```sh
 git clone --recurse-submodules https://github.com/dsonyy/homelab ~/repos/homelab
 cd ~/repos/homelab
-./setup
+./setup.sh
 ```
 
-`setup` initialises the submodules, runs the dotfiles setup, then installs each
+`setup.sh` initialises the submodules, runs the dotfiles setup, then installs each
 service. From then on `just` is the command center: `just status`, `just logs <service>`,
 `just restart <service>`, `just update`.
 
