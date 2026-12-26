@@ -1,5 +1,5 @@
 [Unit]
-Description=Pull homelab and restart cos when main moved
+Description=Pull homelab when main moved, restart cos if its code changed
 
 [Service]
 Type=oneshot
