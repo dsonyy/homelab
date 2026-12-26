@@ -1,8 +1,5 @@
-# vnc
+# remote desktop
 
-Remote desktop for the headless 24/7 box. Bound to 127.0.0.1 only; reach it
-over Tailscale (`tailscale ssh` tunnel or `ssh -L 5900:127.0.0.1:5900`).
-
-`wayvnc` here targets wlroots compositors. On KDE Plasma 6 Wayland the more
-reliable option is KDE's built-in Remote Desktop (KRDP/RDP): System Settings ->
-Remote Desktop, then connect over Tailscale. Decide which before enabling.
+KDE's own remote desktop, for looking at the box now and then. Turn it on once in
+System Settings -> Remote Desktop and set a password there. Connect with any RDP
+client over Tailscale, port 3389. It works only while you are logged in to KDE.
