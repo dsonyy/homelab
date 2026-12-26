@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 from pathlib import Path
@@ -10,10 +11,7 @@ from googleapiclient.http import MediaFileUpload
 
 log = logging.getLogger(__name__)
 
-CLIENT_SECRET_FILE = os.getenv(
-    "GDRIVE_CLIENT_SECRET_FILE",
-    str(Path(__file__).parent / "client_secret.json"),
-)
+CLIENT_SECRET = os.getenv("GDRIVE_CLIENT_SECRET", "")
 TOKEN_FILE = os.getenv(
     "GDRIVE_TOKEN_FILE",
     str(Path(__file__).parent / "secrets" / "gdrive_token.json"),
@@ -36,11 +34,10 @@ def _get_service():
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
-            if not Path(CLIENT_SECRET_FILE).exists():
-                raise FileNotFoundError(
-                    f"Client secret not found: {CLIENT_SECRET_FILE}")
-            flow = InstalledAppFlow.from_client_secrets_file(
-                CLIENT_SECRET_FILE, SCOPES)
+            if not CLIENT_SECRET:
+                raise RuntimeError("GDRIVE_CLIENT_SECRET not set.")
+            flow = InstalledAppFlow.from_client_config(
+                json.loads(CLIENT_SECRET), SCOPES)
             creds = flow.run_local_server(port=0)
         Path(TOKEN_FILE).write_text(creds.to_json())
 

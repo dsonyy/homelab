@@ -10,7 +10,7 @@ if not N:
 load_dotenv(Path(__file__).resolve().parent.parent / "dotfiles" / ".env")
 
 for key in ("GARMIN_EMAIL", "GARMIN_PASSWORD", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID",
-            "GDRIVE_CLIENT_SECRET_FILE", "GDRIVE_FOLDER_ID", "GARMIN_PREFIX"):
+            "GDRIVE_FOLDER_ID", "GARMIN_PREFIX"):
     val = os.environ.get(f"{key}_{N}")
     if val is not None:
         os.environ[key] = val
