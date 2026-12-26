@@ -6,3 +6,4 @@ mkdir -p "$HOME/.config/systemd/user" "$HOME/.cache/navidrome" "$HOME/data/softw
 ln -sfnT "$d/navidrome.service" "$HOME/.config/systemd/user/navidrome.service"
 systemctl --user daemon-reload
 systemctl --user enable --now navidrome
+sudo tailscale serve --bg 4533
