@@ -17,12 +17,6 @@ step "repo symlinks"
 ln -sfnT "$PWD/dotfiles" "$HOME/repos/dotfiles"
 ln -sfnT "$PWD/kk" "$HOME/repos/kk"
 
-step "shared .env"
-if [ ! -f dotfiles/.env ]; then
-    read -rp "No dotfiles/.env. Continue without it? [y/N] " answer
-    [[ "$answer" == [yY] ]] || exit 1
-fi
-
 ############## SYSTEM
 
 step "dotfiles"
