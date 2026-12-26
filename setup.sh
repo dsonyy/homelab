@@ -17,6 +17,12 @@ step "repo symlinks"
 ln -sfnT "$PWD/dotfiles" "$HOME/repos/dotfiles"
 ln -sfnT "$PWD/kk" "$HOME/repos/kk"
 
+step "shared .env"
+if [ ! -f dotfiles/.env ]; then
+    read -rp "No dotfiles/.env. Continue without it? [y/N] " answer
+    [[ "$answer" == [yY] ]] || exit 1
+fi
+
 ############## SYSTEM
 
 step "dotfiles"
@@ -31,19 +37,10 @@ loginctl enable-linger
 
 ############## SERVICES
 
-step "shared .env"
-[ -f dotfiles/.env ] || error "MISSING: dotfiles/.env, services that read it will not start"
-
-failed=()
 for installer in */install.sh; do
     service="$(dirname "$installer")"
     step "$service"
-    bash "$installer" || failed+=("$service")
+    bash "$installer" || error "FAILED: $service"
 done
-
-if [ ${#failed[@]} -gt 0 ]; then
-    error "FAILED: ${failed[*]}"
-    exit 1
-fi
 
 step "DONE"
