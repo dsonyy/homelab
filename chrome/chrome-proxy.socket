@@ -1,0 +1,8 @@
+[Unit]
+Description=Start Chrome on the first connection to 127.0.0.1:9222
+
+[Socket]
+ListenStream=127.0.0.1:9222
+
+[Install]
+WantedBy=sockets.target

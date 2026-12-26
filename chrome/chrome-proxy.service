@@ -1,0 +1,7 @@
+[Unit]
+Description=Forward 127.0.0.1:9222 to Chrome, exit after 8h without a connection
+BindsTo=chrome.service
+After=chrome.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=8h 127.0.0.1:9223

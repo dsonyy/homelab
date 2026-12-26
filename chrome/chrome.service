@@ -1,14 +1,12 @@
 [Unit]
-Description=Headless Chrome for agents, remote debugging on 127.0.0.1:9222
+Description=Headless Chrome for agents, started and stopped by chrome-proxy
+StopWhenUnneeded=yes
 StartLimitIntervalSec=300
 StartLimitBurst=3
 
 [Service]
-ExecStart=/usr/bin/google-chrome --headless=new --user-data-dir=%h/.local/share/agent-chrome --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 --window-size=1920,1080 --password-store=basic --no-first-run --no-default-browser-check --disable-features=Translate
+ExecStart=/usr/bin/google-chrome --headless=new --user-data-dir=%h/.local/share/agent-chrome --remote-debugging-port=9223 --remote-debugging-address=127.0.0.1 --window-size=1920,1080 --password-store=basic --no-first-run --no-default-browser-check --disable-features=Translate
+# holds the proxy back until Chrome answers
+ExecStartPost=/usr/bin/curl -s -o /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:9223/json/version
 # without a display it cannot open a window, not even through another Chrome
 UnsetEnvironment=DISPLAY WAYLAND_DISPLAY XAUTHORITY
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=default.target
