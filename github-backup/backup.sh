@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-BACKUP_DIR="${1:-$HOME/data/backups/github}"
+BACKUP_DIR="${1:-$HOME/data/github-backup}"
 here="$(dirname "$(readlink -f "$0")")"
 me="$(gh api user --jq .login)"
 mkdir -p "$BACKUP_DIR"
