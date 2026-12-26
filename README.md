@@ -18,9 +18,7 @@ cd ~/repos/homelab
 
 `setup.sh` initialises the submodules, links `~/repos/dotfiles` and `~/repos/kk` to them,
 runs the dotfiles setup, then installs each service. It asks for the Obsidian login once.
-Put the shared `.env` in `dotfiles/` first.
-
-cos is installed but stays off. Turn it on with `systemctl --user enable --now cos cos-brief.timer`.
+Without the shared `dotfiles/.env` it asks whether to continue; cos and most services need it.
 
 From then on `just` is the command center: `just status`, `just logs <service>`,
 `just restart <service>`, `just update`.
