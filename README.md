@@ -17,8 +17,10 @@ cd ~/repos/homelab
 ```
 
 `setup.sh` initialises the submodules, links `~/repos/dotfiles` and `~/repos/kk` to them,
-runs the dotfiles setup, then installs each service. It asks for the Obsidian login once.
+runs the dotfiles setup, asks for the logins, then installs each service.
 Right after installing 1Password it asks for the shared `dotfiles/.env`; cos and most services need it.
+The logins are Tailscale, Claude, GitHub and Obsidian Sync. All of them work over SSH, and the ones
+already done are skipped.
 
 From then on `just` is the command center: `just status`, `just logs <service>`,
 `just restart <service>`, `just update`.
