@@ -28,7 +28,6 @@ From then on `just` is the command center: `just status`, `just logs <service>`,
 - **[cos](https://github.com/dsonyy/chief-of-staff)** - my chief-of-staff agent: Telegram in, Claude out, runs 24/7 (its own repo, here as a submodule)
 - **services** - music, github backups, camera alarm, health sync and more, each its own folder
 - **notes** - the brain vault, synced to `~/brain` with Obsidian Sync
-- **a browser** the agent can drive, headless and always on
 - **self-deploy** - push to `main` and the box updates itself, restarting cos only when its code changed
 - **sudo broker** - privileged commands run only after I approve them on Telegram
 - secrets stay out of git; one shared `.env` feeds everything

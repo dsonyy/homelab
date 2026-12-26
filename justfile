@@ -1,4 +1,4 @@
-services := "cos kk obsidian-sync navidrome webcam-alarm chrome github-backup.timer newsletter-digest.timer homelab-redeploy.timer"
+services := "cos kk obsidian-sync navidrome webcam-alarm github-backup.timer newsletter-digest.timer homelab-redeploy.timer"
 
 # status of all homelab services
 status:
