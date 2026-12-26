@@ -1,17 +1,17 @@
-#!/usr/bin/env bash
-set -euo pipefail
-[ $# -ge 1 ] || { echo "usage: sudo-request <command>" >&2; exit 2; }
-state="${STATE_DIR:-$HOME/.local/state/sudo-broker}"
-mkdir -p "$state/requests" "$state/results"
-id="$(date +%s)-$$-$RANDOM"
-printf '%s' "$*" > "$state/requests/$id"
-for _ in $(seq 1 320); do
-  [ -f "$state/results/$id" ] && break
-  sleep 1
-done
-res="$state/results/$id"
-[ -f "$res" ] || { echo "sudo broker: timed out waiting for approval" >&2; exit 1; }
-rc="$(head -1 "$res")"
-tail -n +2 "$res"
-rm -f "$res"
-exit "${rc:-1}"
+#!/usr/bin/python3
+import json
+import os
+import socket
+import sys
+
+if len(sys.argv) < 2:
+    sys.exit("usage: sudo-request <command>")
+with socket.socket(socket.AF_UNIX) as s:
+    try:
+        s.connect(os.environ.get("SUDO_BROKER_SOCKET", "/run/sudo-broker/socket"))
+    except OSError as e:
+        sys.exit(f"sudo broker is not running: {e}")
+    s.sendall(json.dumps({"run": " ".join(sys.argv[1:])}).encode() + b"\n")
+    answer = json.loads(s.makefile().readline() or '{"code": 1, "output": "sudo broker: connection lost\\n"}')
+sys.stdout.write(answer["output"])
+sys.exit(answer["code"])

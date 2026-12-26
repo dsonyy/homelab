@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 d="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$HOME/.local/state/sudo-broker"/{requests,decisions,results} "$HOME/.local/bin"
+envfile="$HOME/repos/homelab/dotfiles/.env"
+settings="$(grep -E '^TELEGRAM_BOT_TOKEN=' "$envfile"; grep -E '^TELEGRAM_CHAT_ID=' "$envfile")"
+mkdir -p "$HOME/.local/bin"
 ln -sfnT "$d/sudo-request" "$HOME/.local/bin/sudo-request"
-sed "s|@HOME@|$HOME|g" "$d/sudo.service" | sudo tee /etc/systemd/system/sudo-broker.service >/dev/null
+# root runs copies the agent cannot edit, never files from the repo
+sudo install -D -m 644 "$d/broker.py" /usr/local/lib/sudo-broker/broker.py
+sed "s|@UID@|$(id -u)|" "$d/sudo.service" | sudo tee /etc/systemd/system/sudo-broker.service >/dev/null
+# cos stops polling Telegram once this file exists
+sudo sh -c 'umask 077; cat > /etc/sudo-broker.env' <<<"$settings"
 sudo systemctl daemon-reload
-sudo systemctl enable --now sudo-broker.service
+sudo systemctl enable sudo-broker.service
+sudo systemctl restart sudo-broker.service
