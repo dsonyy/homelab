@@ -12,7 +12,7 @@ while read -r slug; do
   path="$BACKUP_DIR/$dir"
   if [ -d "$path/.git" ]; then
     echo ":: fetch $dir"
-    git -C "$path" fetch --all --prune --tags || failed+=("$slug")
+    git -C "$path" fetch --all --prune --tags --force || failed+=("$slug")
   else
     echo ":: clone $dir"
     git clone "https://github.com/$slug.git" "$path" || failed+=("$slug")
