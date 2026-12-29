@@ -1,8 +1,8 @@
 [Unit]
 Description=Backup of all my GitHub repos
-After=network-online.target
-Wants=network-online.target
 
 [Service]
 Type=oneshot
+# after a reboot the timer fires before Wi-Fi is up, and user units cannot wait for network-online.target
+ExecStartPre=/usr/bin/curl -s -o /dev/null --retry 30 --retry-delay 10 --retry-all-errors https://github.com
 ExecStart=%h/repos/homelab/github-backup/backup.sh

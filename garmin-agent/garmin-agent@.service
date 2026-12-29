@@ -1,11 +1,11 @@
 [Unit]
 Description=Garmin agent (tenant %i)
-After=network-online.target
-Wants=network-online.target
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/repos/homelab/garmin-agent
 EnvironmentFile=%h/repos/homelab/dotfiles/.env
 Environment=GARMIN_TENANT=%i
+# after a reboot the timer fires before Wi-Fi is up, and user units cannot wait for network-online.target
+ExecStartPre=/usr/bin/curl -s -o /dev/null --retry 30 --retry-delay 10 --retry-all-errors https://sso.garmin.com
 ExecStart=%h/repos/homelab/garmin-agent/.venv/bin/python main.py
